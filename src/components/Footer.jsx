@@ -1,3 +1,5 @@
+import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
+import { FaInstagram, FaTelegram, FaTiktok, FaXTwitter } from "react-icons/fa6";
 import AnimatedSection from "./AnimatedSection";
 
 const Footer = () => {
@@ -10,7 +12,7 @@ const Footer = () => {
     {
       title: "Social Media",
       items: ["conscod3", "conscod33", "conscod3", "conscode"],
-      icons: ["fa-instagram", "fa-x-twitter", "fa-tiktok", "fa-telegram"],
+      icons: [FaInstagram, FaXTwitter, FaTiktok, FaTelegram],
       links: [
         "https://instagram.com/conscod3",
         "https://x.com/conscod33",
@@ -32,14 +34,14 @@ const Footer = () => {
     {
       title: "Contact",
       items: ["conscode2023@gmail.com", "(+62) 851-8933-9423", "Surabaya, Indonesia"],
-      icons: ["fa-envelope", "fa-phone", "fa-location-dot"],
+      icons: [Mail, Phone, MapPin],
     },
   ];
 
   return (
     <footer className="section-shell text-[#080B10] border-t border-[#E7EDF5]">
       <AnimatedSection animation="slide-in-bottom">
-        <div className="container mx-auto px-4 py-16">
+        <div className="container mx-auto max-w-7xl px-5 sm:px-6 lg:px-10 xl:px-16 py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
             <div>
               <h3 className="text-2xl font-bold mb-4">
@@ -60,30 +62,29 @@ const Footer = () => {
 
                 {section.items && (
                   <ul className="space-y-2">
-                    {section.items.map((item, idx) => (
-                      <li key={idx}>
-                        {section.links && section.links[idx] ? (
-                          <a
-                            href={section.links[idx]}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-[#6F7F8F] hover:text-[#2F7CF6] transition-colors text-sm flex items-center gap-2"
-                          >
-                            {section.icons && section.icons[idx] && (
-                              <i className={`fa-brands ${section.icons[idx]} text-[#2F7CF6]`}></i>
-                            )}
-                            {item}
-                          </a>
-                        ) : (
-                          <span className="text-[#6F7F8F] text-sm flex items-center gap-2">
-                            {section.icons && section.icons[idx] && (
-                              <i className={`fa-solid ${section.icons[idx]} text-[#2F7CF6]`}></i>
-                            )}
-                            {item}
-                          </span>
-                        )}
-                      </li>
-                    ))}
+                    {section.items.map((item, idx) => {
+                      const Icon = section.icons && section.icons[idx];
+                      return (
+                        <li key={idx}>
+                          {section.links && section.links[idx] ? (
+                            <a
+                              href={section.links[idx]}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-[#6F7F8F] hover:text-[#2F7CF6] transition-colors text-sm flex items-center gap-2"
+                            >
+                              {Icon && <Icon size={15} className="text-[#2F7CF6]" />}
+                              {item}
+                            </a>
+                          ) : (
+                            <span className="text-[#6F7F8F] text-sm flex items-center gap-2">
+                              {Icon && <Icon size={15} className="text-[#2F7CF6]" />}
+                              {item}
+                            </span>
+                          )}
+                        </li>
+                      );
+                    })}
                   </ul>
                 )}
               </div>
@@ -97,9 +98,9 @@ const Footer = () => {
 
             <button
               onClick={scrollToTop}
-              className="flex items-center gap-2 px-4 py-2 bg-[#F9FAFD] hover:bg-[#EEF5FF] text-[#2952CB] rounded-full transition-colors text-sm font-semibold"
+              className="flex items-center gap-2 px-4 py-2 bg-[#F9FAFD] hover:bg-[#EEF5FF] text-[#2952CB] rounded-full transition-all text-sm font-semibold active:scale-95"
             >
-              <i className="fa-solid fa-arrow-up"></i> Back to Top
+              <ArrowUp size={16} /> Back to Top
             </button>
           </div>
         </div>

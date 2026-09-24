@@ -57,7 +57,7 @@ const services = [
 const Services = () => {
   return (
     <section className="section-shell py-24">
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
+      <div className="container mx-auto max-w-7xl px-5 sm:px-6 lg:px-10 xl:px-16 relative z-10">
         <AnimatedSection animation="slide-in-bottom" className="text-center mb-14">
           <span className="pill">Layanan</span>
           <h2 className="section-title mt-5">
@@ -77,10 +77,10 @@ const Services = () => {
               <AnimatedSection
                 key={service.title}
                 animation={index % 2 === 0 ? "slide-in-left" : "slide-in-right"}
-                className="soft-card p-7 md:p-8"
+                className="soft-card hover-lift group p-7 md:p-8"
               >
                 <div className="mb-8 flex items-start justify-between gap-4">
-                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#EEF5FF] text-[#2F7CF6]">
+                  <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#EEF5FF] text-[#2F7CF6] transition-transform duration-400 group-hover:scale-110 group-hover:rotate-3">
                     <Icon size={22} strokeWidth={2.4} />
                   </span>
                   <span className="text-sm font-bold text-[#A1BEDB]">

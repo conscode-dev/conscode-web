@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight, Images } from "lucide-react";
 import { aiProjects, webProjects } from "../data/projects";
 import { useState } from "react";
+import AnimatedSection from "../components/AnimatedSection";
 
 const Portfolio = () => {
   const [activeTab, setActiveTab] = useState("web");
@@ -9,7 +10,7 @@ const Portfolio = () => {
 
   return (
     <section className="section-shell py-20 md:py-24">
-      <div className="container mx-auto max-w-7xl px-4 md:px-6 relative z-10">
+      <div className="container mx-auto max-w-7xl px-5 sm:px-6 lg:px-10 xl:px-16 relative z-10">
         <div className="mb-10 grid gap-6 lg:grid-cols-[0.88fr_1fr] lg:items-end">
           <div>
             <span className="pill">Portofolio</span>
@@ -44,11 +45,16 @@ const Portfolio = () => {
         </div>
 
         {isWebTab ? (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <AnimatedSection
+            key="web"
+            animation="slide-in-bottom"
+            className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 stagger-child"
+            threshold={0.05}
+          >
             {webProjects.map((project) => (
               <article
                 key={project.slug}
-                className="group flex h-full flex-col overflow-hidden rounded-[1.55rem] border border-[#E7EDF5] bg-white shadow-[0_16px_40px_rgba(56,67,89,0.07)] transition-all hover:-translate-y-1 hover:border-[#CFE0F7]"
+                className="hover-lift group flex h-full flex-col overflow-hidden rounded-[1.55rem] border border-[#E7EDF5] bg-white shadow-[0_16px_40px_rgba(56,67,89,0.07)]"
               >
                 <Link to={`/portfolio/${project.slug}`} className="overflow-hidden">
                   <img
@@ -106,13 +112,18 @@ const Portfolio = () => {
                 </div>
               </article>
             ))}
-          </div>
+          </AnimatedSection>
         ) : (
-          <div className="grid gap-6 md:grid-cols-3">
+          <AnimatedSection
+            key="ai"
+            animation="slide-in-bottom"
+            className="grid gap-6 md:grid-cols-3 stagger-child"
+            threshold={0.05}
+          >
             {aiProjects.map((project) => (
               <article
                 key={project.title}
-                className="flex min-h-[17rem] flex-col justify-between rounded-[1.55rem] border border-dashed border-[#CFE0F7] bg-[#F9FAFD] p-6 shadow-[0_16px_40px_rgba(56,67,89,0.05)]"
+                className="hover-lift flex min-h-[17rem] flex-col justify-between rounded-[1.55rem] border border-dashed border-[#CFE0F7] bg-[#F9FAFD] p-6 shadow-[0_16px_40px_rgba(56,67,89,0.05)]"
               >
                 <div>
                   <span className="inline-flex rounded-full bg-[#EEF5FF] px-3 py-1 text-xs font-extrabold text-[#2952CB]">
@@ -130,7 +141,7 @@ const Portfolio = () => {
                 </p>
               </article>
             ))}
-          </div>
+          </AnimatedSection>
         )}
       </div>
     </section>

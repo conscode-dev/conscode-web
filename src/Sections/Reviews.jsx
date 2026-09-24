@@ -1,4 +1,5 @@
 import { Star } from "lucide-react";
+import AnimatedSection from "../components/AnimatedSection";
 import photo1 from "../assets/images/cewe1.jpeg";
 import photo2 from "../assets/images/cowo1.jpeg";
 import photo3 from "../assets/images/cowo2.jpeg";
@@ -27,7 +28,7 @@ const reviews = [
 const Reviews = () => {
   return (
     <section className="section-shell py-24">
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
+      <div className="container mx-auto max-w-7xl px-5 sm:px-6 lg:px-10 xl:px-16 relative z-10">
         <div className="mb-12 text-center">
           <h2 className="section-title">What Our Clients Say</h2>
           <p className="section-subtitle mx-auto mt-4 text-base md:text-lg">
@@ -35,9 +36,13 @@ const Reviews = () => {
           </p>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <AnimatedSection
+          animation="slide-in-bottom"
+          className="grid gap-6 md:grid-cols-3 stagger-child"
+          threshold={0.05}
+        >
           {reviews.map((review) => (
-            <article key={review.name} className="soft-card p-6">
+            <article key={review.name} className="soft-card hover-lift p-6">
               <div className="mb-5 flex gap-1 text-[#F6C945]">
                 {Array.from({ length: 5 }).map((_, index) => (
                   <Star key={index} size={16} fill="currentColor" strokeWidth={0} />
@@ -65,7 +70,7 @@ const Reviews = () => {
               </div>
             </article>
           ))}
-        </div>
+        </AnimatedSection>
       </div>
     </section>
   );

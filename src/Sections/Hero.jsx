@@ -8,7 +8,15 @@ import avatar3 from "../assets/images/marquee/iffo.jpg";
 const Hero = () => {
   return (
     <section className="section-shell min-h-screen flex items-center">
-      <div className="container mx-auto max-w-7xl px-4 md:px-6 relative z-10 pt-32 pb-16 lg:pt-36">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-10 left-[6%] h-72 w-72 rounded-full bg-[#2F7CF6]/15 blur-3xl animate-float"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 right-[8%] h-80 w-80 rounded-full bg-[#6494C3]/15 blur-3xl animate-float-slow"
+      />
+      <div className="container mx-auto max-w-7xl px-5 sm:px-6 lg:px-10 xl:px-16 relative z-10 pt-32 pb-16 lg:pt-36">
         <div className="grid lg:grid-cols-[0.94fr_1.06fr] gap-12 lg:gap-14 items-center">
           <AnimatedSection
             animation="slide-in-left"

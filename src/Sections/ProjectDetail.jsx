@@ -1,7 +1,11 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { ArrowLeft, Images } from "lucide-react";
 import { webProjects } from "../data/projects";
+
+const DEFAULT_TITLE = "ConsCode | Jasa Pembuatan Website & Sistem Berbasis AI";
+const DEFAULT_DESCRIPTION =
+  "ConsCode membangun website, aplikasi web, dan sistem berbasis AI (chatbot, automation, integrasi AI) yang modern, cepat, dan siap membantu bisnis Anda tampil profesional serta bekerja lebih efisien.";
 
 const ProjectDetail = () => {
   const { slug } = useParams();
@@ -12,6 +16,33 @@ const ProjectDetail = () => {
   );
   const [activeImage, setActiveImage] = useState(project?.image);
 
+  useEffect(() => {
+    if (!project) return undefined;
+
+    const metaDescription = document.querySelector('meta[name="description"]');
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const previousDescription = metaDescription?.getAttribute("content");
+    const previousCanonical = canonical?.href;
+
+    document.title = `${project.title} | ConsCode Portfolio`;
+    metaDescription?.setAttribute("content", project.description);
+    if (canonical) {
+      canonical.href = `${window.location.origin}/portfolio/${project.slug}`;
+    }
+
+    return () => {
+      document.title = DEFAULT_TITLE;
+      if (previousDescription) {
+        metaDescription?.setAttribute("content", previousDescription);
+      } else {
+        metaDescription?.setAttribute("content", DEFAULT_DESCRIPTION);
+      }
+      if (canonical) {
+        canonical.href = previousCanonical || `${window.location.origin}/`;
+      }
+    };
+  }, [project]);
+
   if (!project) {
     return <Navigate to="/#portfolio" replace />;
   }
@@ -20,7 +51,7 @@ const ProjectDetail = () => {
 
   return (
     <section className="section-shell min-h-screen py-28 md:py-32">
-      <div className="container mx-auto max-w-7xl px-4 md:px-6 relative z-10">
+      <div className="container mx-auto max-w-7xl px-5 sm:px-6 lg:px-10 xl:px-16 relative z-10">
         <Link
           to="/#portfolio"
           className="mb-8 inline-flex items-center gap-2 rounded-full border border-[#E7EDF5] bg-white px-4 py-2 text-sm font-extrabold text-[#384359] transition-all hover:-translate-y-0.5 hover:text-[#2F7CF6]"

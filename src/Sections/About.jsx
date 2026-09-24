@@ -38,7 +38,7 @@ const teamData = [
 const About = () => {
   return (
     <section className="section-shell py-24">
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
+      <div className="container mx-auto max-w-7xl px-5 sm:px-6 lg:px-10 xl:px-16 relative z-10">
         <AnimatedSection animation="slide-in-bottom" className="text-center mb-16">
           <h2 className="section-title">
             Why Companies Choose ConsCode
@@ -56,10 +56,10 @@ const About = () => {
               <AnimatedSection
                 key={feature.title}
                 animation="slide-in-bottom"
-                className="text-center"
+                className="group text-center"
                 threshold={0.12}
               >
-                <div className="mx-auto mb-6 grid h-12 w-12 place-items-center rounded-2xl bg-white text-[#2F7CF6] shadow-[0_14px_34px_rgba(56,67,89,0.12)]">
+                <div className="mx-auto mb-6 grid h-12 w-12 place-items-center rounded-2xl bg-white text-[#2F7CF6] shadow-[0_14px_34px_rgba(56,67,89,0.12)] transition-transform duration-400 group-hover:scale-110 group-hover:rotate-3">
                   <Icon size={22} strokeWidth={2.5} />
                 </div>
                 <h3 className="text-xl font-extrabold text-[#080B10]">
@@ -104,7 +104,7 @@ const About = () => {
               </p>
               <a
                 href="#contact"
-                className="mt-6 inline-flex items-center rounded-full bg-[#2F7CF6] px-5 py-3 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-[#2952CB]"
+                className="mt-6 inline-flex items-center rounded-full bg-[#2F7CF6] px-5 py-3 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-[#2952CB] active:scale-95"
               >
                 Start a Project
               </a>
@@ -119,7 +119,11 @@ const About = () => {
           </p>
         </AnimatedSection>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 justify-items-center">
+        <AnimatedSection
+          animation="slide-in-bottom"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 justify-items-center stagger-child"
+          threshold={0.05}
+        >
           {teamData.map((member) => (
             <TeamCard
               key={member.name}
@@ -128,7 +132,7 @@ const About = () => {
               photo={member.photo}
             />
           ))}
-        </div>
+        </AnimatedSection>
       </div>
     </section>
   );

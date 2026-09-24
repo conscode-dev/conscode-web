@@ -1,59 +1,79 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { FaWhatsapp } from "react-icons/fa6";
 import AnimatedSection from "../components/AnimatedSection";
+
+const faqs = [
+  {
+    question: "Apa saja layanan yang ditawarkan ConsCode?",
+    answer:
+      "ConsCode menawarkan pengembangan website responsif, aplikasi web full-stack, e-commerce, UI/UX design, maintenance website, AI automation, chatbot, dan integrasi data berbasis AI.",
+  },
+  {
+    question: "Berapa lama waktu yang dibutuhkan untuk menyelesaikan proyek?",
+    answer:
+      "Waktu pengerjaan bervariasi tergantung kompleksitas proyek. Landing page sederhana bisa selesai dalam 1-2 minggu, website company profile 2-4 minggu, sedangkan aplikasi web kompleks bisa memakan waktu 2-6 bulan. Kami akan memberikan timeline yang jelas di awal proyek.",
+  },
+  {
+    question: "Teknologi apa saja yang digunakan ConsCode?",
+    answer:
+      "Kami menggunakan teknologi modern seperti React.js, Node.js, Laravel, MongoDB, PostgreSQL, Tailwind CSS, Python, OpenAI, LangChain, FastAPI, Pandas, dan vector database sesuai kebutuhan proyek.",
+  },
+  {
+    question: "Apakah website yang dibuat mobile-friendly?",
+    answer:
+      "Tentu saja! Semua website yang kami buat menggunakan responsive design yang memastikan tampilan optimal di semua perangkat - desktop, tablet, dan smartphone. Kami juga memperhatikan performance dan user experience di mobile.",
+  },
+  {
+    question: "Bagaimana sistem pembayaran dan harga untuk proyek?",
+    answer:
+      "Sistem pembayaran biasanya dibagi menjadi beberapa tahap: 30% di awal, 40% saat development selesai, dan 30% saat website live. Harga bervariasi mulai dari 2 juta untuk landing page hingga 50 juta+ untuk aplikasi kompleks. Konsultasi gratis untuk estimasi harga!",
+  },
+  {
+    question: "Apakah ada garansi dan maintenance setelah website selesai?",
+    answer:
+      "Ya! Kami memberikan garansi 3 bulan untuk bug fixing dan maintenance gratis. Setelah itu, tersedia paket maintenance bulanan yang mencakup backup, security updates, dan minor modifications. Kami juga menyediakan hosting dan domain management.",
+  },
+  {
+    question: "Bisakah client ikut terlibat dalam proses development?",
+    answer:
+      "Sangat bisa! Kami menerapkan agile development dimana client dapat melihat progress secara real-time, memberikan feedback, dan request perubahan di setiap milestone. Communication is key untuk hasil yang memuaskan.",
+  },
+  {
+    question: "Apakah ConsCode bisa handle proyek skala besar?",
+    answer:
+      "Absolutely! Tim kami berpengalaman menangani proyek dari startup hingga enterprise. Kami memiliki sistem project management yang solid, tim developer yang scalable, dan partnership dengan berbagai technology providers.",
+  },
+];
 
 const FAQ = () => {
   const [openIndex, setOpenIndex] = useState(null);
-
-  const faqs = [
-    {
-      question: "Apa saja layanan yang ditawarkan ConsCode?",
-      answer:
-        "ConsCode menawarkan pengembangan website responsif, aplikasi web full-stack, e-commerce, UI/UX design, maintenance website, AI automation, chatbot, dan integrasi data berbasis AI.",
-    },
-    {
-      question: "Berapa lama waktu yang dibutuhkan untuk menyelesaikan proyek?",
-      answer:
-        "Waktu pengerjaan bervariasi tergantung kompleksitas proyek. Landing page sederhana bisa selesai dalam 1-2 minggu, website company profile 2-4 minggu, sedangkan aplikasi web kompleks bisa memakan waktu 2-6 bulan. Kami akan memberikan timeline yang jelas di awal proyek.",
-    },
-    {
-      question: "Teknologi apa saja yang digunakan ConsCode?",
-      answer:
-        "Kami menggunakan teknologi modern seperti React.js, Node.js, Laravel, MongoDB, PostgreSQL, Tailwind CSS, Python, OpenAI, LangChain, FastAPI, Pandas, dan vector database sesuai kebutuhan proyek.",
-    },
-    {
-      question: "Apakah website yang dibuat mobile-friendly?",
-      answer:
-        "Tentu saja! Semua website yang kami buat menggunakan responsive design yang memastikan tampilan optimal di semua perangkat - desktop, tablet, dan smartphone. Kami juga memperhatikan performance dan user experience di mobile.",
-    },
-    {
-      question: "Bagaimana sistem pembayaran dan harga untuk proyek?",
-      answer:
-        "Sistem pembayaran biasanya dibagi menjadi beberapa tahap: 30% di awal, 40% saat development selesai, dan 30% saat website live. Harga bervariasi mulai dari 2 juta untuk landing page hingga 50 juta+ untuk aplikasi kompleks. Konsultasi gratis untuk estimasi harga!",
-    },
-    {
-      question: "Apakah ada garansi dan maintenance setelah website selesai?",
-      answer:
-        "Ya! Kami memberikan garansi 3 bulan untuk bug fixing dan maintenance gratis. Setelah itu, tersedia paket maintenance bulanan yang mencakup backup, security updates, dan minor modifications. Kami juga menyediakan hosting dan domain management.",
-    },
-    {
-      question: "Bisakah client ikut terlibat dalam proses development?",
-      answer:
-        "Sangat bisa! Kami menerapkan agile development dimana client dapat melihat progress secara real-time, memberikan feedback, dan request perubahan di setiap milestone. Communication is key untuk hasil yang memuaskan.",
-    },
-    {
-      question: "Apakah ConsCode bisa handle proyek skala besar?",
-      answer:
-        "Absolutely! Tim kami berpengalaman menangani proyek dari startup hingga enterprise. Kami memiliki sistem project management yang solid, tim developer yang scalable, dan partnership dengan berbagai technology providers.",
-    },
-  ];
 
   const toggleFAQ = (index) => {
     setOpenIndex(openIndex === index ? null : index);
   };
 
+  useEffect(() => {
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.text = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    });
+    document.head.appendChild(script);
+    return () => document.head.removeChild(script);
+  }, []);
+
   return (
     <section className="section-shell py-24">
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
+      <div className="container mx-auto max-w-7xl px-5 sm:px-6 lg:px-10 xl:px-16 relative z-10">
         <AnimatedSection animation="slide-in-bottom">
           <div className="text-center mb-16">
             <span className="pill">FAQ</span>
@@ -135,7 +155,7 @@ const FAQ = () => {
                     rel="noopener noreferrer"
                     className="btn-primary"
                   >
-                    <i className="fa-brands fa-whatsapp"></i> Whatsapp
+                    <FaWhatsapp size={18} /> Whatsapp
                   </a>
                 </div>
               </div>

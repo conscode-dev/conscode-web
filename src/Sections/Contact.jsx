@@ -1,3 +1,4 @@
+import { Mail, MapPin, Phone } from "lucide-react";
 import contactImg from "../assets/images/contact.svg";
 
 
@@ -6,23 +7,23 @@ const Contact = () => {
     {
       label: "Lokasi",
       value: "Surabaya, Indonesia",
-      icon: "fa-solid fa-location-dot",
+      icon: MapPin,
     },
     {
       label: "Email",
       value: "conscode2023@gmail.com",
-      icon: "fa-regular fa-envelope",
+      icon: Mail,
     },
     {
       label: "Phone",
       value: "(+62) 851-8933-9423",
-      icon: "fa-solid fa-phone",
+      icon: Phone,
     },
   ];
 
   return (
     <section className="section-shell py-24">
-      <div className="container mx-auto px-4 md:px-6">
+      <div className="container mx-auto max-w-7xl px-5 sm:px-6 lg:px-10 xl:px-16">
         <div className="soft-card p-8 md:p-10 grid md:grid-cols-2 gap-10 items-center relative z-10">
           <div className="space-y-8">
             <div>
@@ -40,17 +41,20 @@ const Contact = () => {
               <div>
                 <h3 className="text-[#080B10] font-bold mb-3">Kontak</h3>
                 <div className="space-y-4">
-                  {contactItems.map((item) => (
-                    <div key={item.label} className="flex items-center space-x-4">
-                      <div className="w-12 h-12 bg-[#EEF5FF] text-[#2F7CF6] rounded-full flex items-center justify-center">
-                        <i className={item.icon}></i>
+                  {contactItems.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <div key={item.label} className="flex items-center space-x-4">
+                        <div className="w-12 h-12 bg-[#EEF5FF] text-[#2F7CF6] rounded-full flex items-center justify-center">
+                          <Icon size={18} strokeWidth={2.2} />
+                        </div>
+                        <div>
+                          <h4 className="text-[#080B10] font-bold">{item.label}</h4>
+                          <p className="text-[#6F7F8F]">{item.value}</p>
+                        </div>
                       </div>
-                      <div>
-                        <h4 className="text-[#080B10] font-bold">{item.label}</h4>
-                        <p className="text-[#6F7F8F]">{item.value}</p>
-                      </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             </div>

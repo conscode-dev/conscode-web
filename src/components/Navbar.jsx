@@ -85,12 +85,14 @@ const Navbar = () => {
           : "bg-transparent"
       }`}
     >
-      <div className="container mx-auto px-4 md:px-6">
+      <div className="container mx-auto max-w-7xl px-5 sm:px-6 lg:px-10 xl:px-16">
         <div className="flex justify-between items-center rounded-[28px] border border-[#E7EDF5] bg-white/92 px-4 py-3 shadow-[0_18px_48px_rgba(56,67,89,0.08)]">
           <div className="flex items-center gap-2">
             <img
               src={Logo}
               alt="ConsCode Logo"
+              width={29}
+              height={36}
               loading="eager"
               decoding="async"
               fetchPriority="high"
@@ -141,7 +143,7 @@ const Navbar = () => {
         </div>
 
         <div
-          className={`lg:hidden absolute left-4 right-4 top-full mt-2 rounded-3xl bg-white/95 backdrop-blur-md border border-[#E7EDF5] shadow-[0_18px_48px_rgba(56,67,89,0.12)] transition-all duration-300 ${
+          className={`lg:hidden absolute left-5 right-5 top-full mt-2 rounded-3xl bg-white/95 backdrop-blur-md border border-[#E7EDF5] shadow-[0_18px_48px_rgba(56,67,89,0.12)] transition-all duration-300 ${
             isMenuOpen
               ? "opacity-100 translate-y-0 pointer-events-auto"
               : "opacity-0 -translate-y-2 pointer-events-none"

@@ -1,3 +1,5 @@
+import { Check, MessageCircle } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa6";
 import AnimatedSection from "../components/AnimatedSection";
 
 const packages = [
@@ -81,7 +83,7 @@ const packages = [
 const Packages = () => {
   return (
     <section className="section-shell py-24">
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
+      <div className="container mx-auto max-w-7xl px-5 sm:px-6 lg:px-10 xl:px-16 relative z-10">
         <AnimatedSection animation="slide-in-bottom" className="text-center mb-16">
           <span className="pill">Paket & Harga</span>
           <h2 className="section-title mt-5">
@@ -114,7 +116,7 @@ const Packages = () => {
               )}
 
               <div
-                className={`soft-card p-8 h-full flex flex-col ${
+                className={`soft-card hover-lift p-8 h-full flex flex-col ${
                   pkg.highlight ? "border-2 border-[#2F7CF6]" : ""
                 }`}
               >
@@ -138,7 +140,7 @@ const Packages = () => {
                   <ul className="space-y-3">
                     {pkg.features.map((feature) => (
                       <li key={feature} className="flex items-start gap-3">
-                        <i className="fa-solid fa-check text-[#2F7CF6] mt-1 text-sm flex-shrink-0"></i>
+                        <Check size={16} strokeWidth={2.5} className="mt-1 flex-shrink-0 text-[#2F7CF6]" />
                         <span className="text-[#384359] text-sm">{feature}</span>
                       </li>
                     ))}
@@ -150,13 +152,13 @@ const Packages = () => {
                   href="https://wa.me/6285189339423?text=Halo%20Admin,%20saya%20tertarik%20dengan%20paket%20bisnis%20ConsCode."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`w-full py-3 px-4 rounded-lg font-semibold text-center transition-all duration-300 ${
+                  className={`w-full py-3 px-4 rounded-lg font-semibold text-center transition-all duration-300 active:scale-95 ${
                     pkg.highlight
                       ? "bg-[#2F7CF6] text-white hover:bg-[#2952CB] hover:shadow-lg hover:shadow-[#2F7CF6]/20"
                       : "bg-[#F9FAFD] text-[#2952CB] border border-[#E7EDF5] hover:bg-[#EEF5FF] hover:border-[#CFE0F7]"
                   }`}
                 >
-                  <i className="fa-brands fa-whatsapp mr-2"></i>
+                  <FaWhatsapp size={18} className="mr-2 inline" />
                   {pkg.cta}
                 </a>
               </div>
@@ -174,19 +176,19 @@ const Packages = () => {
                 </h4>
                 <ul className="space-y-2 text-[#6F7F8F]">
                   <li className="flex items-center gap-2">
-                    <i className="fa-solid fa-check text-[#2F7CF6]"></i>
+                    <Check size={16} strokeWidth={2.5} className="text-[#2F7CF6]" />
                     Design & development lengkap
                   </li>
                   <li className="flex items-center gap-2">
-                    <i className="fa-solid fa-check text-[#2F7CF6]"></i>
+                    <Check size={16} strokeWidth={2.5} className="text-[#2F7CF6]" />
                     Domain & hosting 1 tahun
                   </li>
                   <li className="flex items-center gap-2">
-                    <i className="fa-solid fa-check text-[#2F7CF6]"></i>
+                    <Check size={16} strokeWidth={2.5} className="text-[#2F7CF6]" />
                     Mobile responsive
                   </li>
                   <li className="flex items-center gap-2">
-                    <i className="fa-solid fa-check text-[#2F7CF6]"></i>
+                    <Check size={16} strokeWidth={2.5} className="text-[#2F7CF6]" />
                     Basic SEO optimization
                   </li>
                 </ul>
@@ -203,9 +205,9 @@ const Packages = () => {
                   href="https://wa.me/6285189339423?text=Halo%20Admin,%20saya%20ingin%20konsultasi%20tentang%20paket%20website%20ConsCode."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-2 bg-[#2F7CF6] text-white font-semibold rounded-full hover:bg-[#2952CB] transition-all"
+                  className="inline-flex items-center gap-2 px-5 py-2 bg-[#2F7CF6] text-white font-semibold rounded-full transition-all hover:bg-[#2952CB] active:scale-95"
                 >
-                  <i className="fa-solid fa-comments"></i>
+                  <MessageCircle size={18} />
                   Chat Dengan Tim
                 </a>
               </div>
