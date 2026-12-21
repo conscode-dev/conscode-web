@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import { useLenis } from "../lib/lenisContext";
 import Logo from "../assets/images/logo-mark.png?w=72&format=webp";
 
 const LINKS = [
@@ -13,10 +14,26 @@ const LINKS = [
 ];
 
 
+const WHATSAPP_URL =
+  "https://wa.me/6285189339423?text=Halo%20Admin,%20saya%20ingin%20konsultasi%20project%20dengan%20ConsCode.";
+
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
+  const lenis = useLenis();
+
+  // Freeze the page behind the open mobile menu.
+  useEffect(() => {
+    if (!isMenuOpen) return undefined;
+    lenis?.stop();
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      lenis?.start();
+      document.body.style.overflow = previous;
+    };
+  }, [isMenuOpen, lenis]);
 
   useEffect(() => {
     let frame = 0;
@@ -57,34 +74,39 @@ const Navbar = () => {
     <header className="fixed inset-x-0 top-0 z-50">
       <nav
         aria-label="Navigasi utama"
-        className={`border-b transition-[background-color,border-color] duration-500 ${
-          solid ? "border-white/[0.07] bg-[#04050A]/70 backdrop-blur-xl" : "border-transparent bg-transparent"
+        className={`relative z-20 border-b transition-[background-color,border-color] duration-500 ${
+          solid ? "border-white/[0.07] bg-[#04050A]/80 backdrop-blur-xl" : "border-transparent bg-transparent"
         }`}
       >
         <div className="container-x">
-          <div className="flex h-[4.5rem] items-center justify-between gap-6">
-            <Link to="/" className="flex items-center gap-2.5" aria-label="ConsCode, ke beranda">
+          {/* 3-column grid on desktop keeps the link pill truly centered. */}
+          <div className="grid h-16 grid-cols-[1fr_auto] items-center gap-4 lg:h-[4.5rem] lg:grid-cols-[1fr_auto_1fr]">
+            <Link
+              to="/"
+              className="flex shrink-0 items-center gap-2 justify-self-start whitespace-nowrap sm:gap-2.5"
+              aria-label="ConsCode, ke beranda"
+            >
               <img
                 src={Logo}
                 alt=""
                 width={29}
                 height={36}
                 decoding="async"
-                className="h-9 w-auto object-contain brightness-0 invert"
+                className="h-8 w-auto object-contain brightness-0 invert sm:h-9"
               />
-              <span className="font-display text-lg font-bold leading-none tracking-tight">
+              <span className="font-display text-base font-bold leading-none tracking-tight sm:text-lg">
                 Cons<span className="gradient-text">Code</span>
               </span>
             </Link>
 
-            <div className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1 text-sm backdrop-blur lg:flex">
+            <div className="hidden items-center gap-0.5 rounded-full border border-white/10 bg-white/[0.03] p-1 backdrop-blur lg:flex">
               {LINKS.map(({ to, label }) => (
                 <NavLink
                   key={to}
                   to={to}
                   end={to === "/"}
                   className={({ isActive }) =>
-                    `rounded-full px-4 py-2 font-medium transition-colors duration-300 ${
+                    `whitespace-nowrap rounded-full px-3 py-2 text-[0.8125rem] font-medium transition-colors duration-300 xl:px-4 xl:text-sm ${
                       isActive ? "bg-white text-[#04050A]" : "text-[#8B95A8] hover:text-white"
                     }`
                   }
@@ -94,62 +116,76 @@ const Navbar = () => {
               ))}
             </div>
 
-            <a
-              href="https://wa.me/6285189339423?text=Halo%20Admin,%20saya%20ingin%20konsultasi%20project%20dengan%20ConsCode."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary hidden !px-5 !py-2.5 text-sm lg:inline-flex"
-            >
-              Konsultasi Gratis
-              <ArrowUpRight size={16} strokeWidth={2.4} />
-            </a>
+            <div className="flex items-center gap-2 justify-self-end">
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary hidden whitespace-nowrap !px-4 !py-2.5 text-sm lg:inline-flex xl:!px-5"
+              >
+                Konsultasi<span className="hidden xl:inline">&nbsp;Gratis</span>
+                <ArrowUpRight size={16} strokeWidth={2.4} />
+              </a>
 
-            <button
-              type="button"
-              className="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:bg-white/10 lg:hidden"
-              onClick={() => setIsMenuOpen((open) => !open)}
-              aria-label={isMenuOpen ? "Tutup menu" : "Buka menu"}
-              aria-expanded={isMenuOpen}
-              aria-controls="mobile-menu"
-            >
-              {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
+              <button
+                type="button"
+                className="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:bg-white/10 lg:hidden"
+                onClick={() => setIsMenuOpen((open) => !open)}
+                aria-label={isMenuOpen ? "Tutup menu" : "Buka menu"}
+                aria-expanded={isMenuOpen}
+                aria-controls="mobile-menu"
+              >
+                {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
+              </button>
+            </div>
           </div>
         </div>
       </nav>
 
+      {/* Backdrop: tap outside to close (mobile/tablet only). */}
+      <div
+        aria-hidden="true"
+        onClick={() => setIsMenuOpen(false)}
+        className={`fixed inset-0 z-0 bg-[#04050A]/60 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${
+          isMenuOpen ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
+
       <div
         id="mobile-menu"
-        className={`absolute left-4 right-4 top-[calc(100%+0.5rem)] origin-top rounded-3xl border border-white/10 bg-[#0A0C14]/95 p-2 shadow-[0_30px_80px_rgba(0,0,0,0.6)] backdrop-blur-xl transition-[opacity,transform] duration-300 lg:hidden ${
-          isMenuOpen ? "translate-y-0 scale-100 opacity-100" : "pointer-events-none -translate-y-2 scale-[0.98] opacity-0"
+        data-lenis-prevent
+        className={`absolute inset-x-0 top-full z-10 max-h-[calc(100svh-4rem)] overflow-y-auto border-b border-white/[0.07] bg-[#06070D]/95 backdrop-blur-xl transition-[opacity,transform] duration-300 lg:hidden ${
+          isMenuOpen ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-3 opacity-0"
         }`}
         inert={isMenuOpen ? undefined : true}
       >
-        <div className="grid grid-cols-2 gap-1">
-          {LINKS.map(({ to, label }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={to === "/"}
-              className={({ isActive }) =>
-                `rounded-2xl px-4 py-3 text-sm font-medium transition-colors duration-200 ${
-                  isActive ? "bg-white/10 text-white" : "text-[#B8C1D1] hover:bg-white/5"
-                }`
-              }
-            >
-              {label}
-            </NavLink>
-          ))}
+        <div className="container-x py-4">
+          <ul className="grid gap-1 sm:grid-cols-2">
+            {LINKS.map(({ to, label }, index) => (
+              <li key={to}>
+                <NavLink
+                  to={to}
+                  end={to === "/"}
+                  className={({ isActive }) =>
+                    `flex items-center justify-between rounded-2xl px-4 py-3.5 font-medium transition-colors duration-200 ${
+                      isActive ? "bg-white/10 text-white" : "text-[#B8C1D1] hover:bg-white/5"
+                    }`
+                  }
+                >
+                  <span className="flex items-center gap-3">
+                    <span className="font-display text-xs text-white/30">{String(index + 1).padStart(2, "0")}</span>
+                    {label}
+                  </span>
+                  <ArrowUpRight size={16} className="text-white/30" />
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-primary mt-4 w-full text-sm">
+            Konsultasi Gratis via WhatsApp
+            <ArrowUpRight size={16} strokeWidth={2.4} />
+          </a>
         </div>
-        <a
-          href="https://wa.me/6285189339423?text=Halo%20Admin,%20saya%20ingin%20konsultasi%20project%20dengan%20ConsCode."
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-primary mt-2 w-full text-sm"
-        >
-          Konsultasi via WhatsApp
-          <ArrowUpRight size={16} strokeWidth={2.4} />
-        </a>
       </div>
     </header>
   );

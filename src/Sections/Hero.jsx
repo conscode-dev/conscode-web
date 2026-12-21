@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { ArrowRight, ArrowUpRight, Cpu, Zap } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Zap } from "lucide-react";
 import SplitReveal from "../components/motion/SplitReveal";
 import CountUp from "../components/motion/CountUp";
 import Marquee from "../components/motion/Marquee";
@@ -93,18 +93,6 @@ const Hero = () => {
 
       {/* Floating HUD chips */}
       <div data-hero-hud className="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
-        <div className="glass-card absolute right-[8%] top-[24%] flex items-center gap-3 !rounded-2xl px-4 py-3 animate-float">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-cyan-400/15 text-cyan-300">
-            <Cpu size={18} />
-          </span>
-          <div>
-            <p className="text-[0.7rem] uppercase tracking-[0.16em] text-[#8B95A8]">Neural Engine</p>
-            <p className="flex items-center gap-1.5 text-sm font-semibold">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px] shadow-emerald-400" />
-              Online
-            </p>
-          </div>
-        </div>
         <div className="glass-card absolute bottom-[26%] right-[30%] flex items-center gap-3 !rounded-2xl px-4 py-3 animate-float-delayed">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-violet-400/15 text-violet-300">
             <Zap size={18} />
