@@ -1,75 +1,55 @@
-import { Mail, MapPin, Phone } from "lucide-react";
-import contactImg from "../assets/images/contact.svg";
+import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa6";
+import SplitReveal from "../components/motion/SplitReveal";
+import Marquee from "../components/motion/Marquee";
 
+export const WHATSAPP_URL =
+  "https://wa.me/6285189339423?text=Halo%20Admin,%20saya%20ingin%20konsultasi%20project%20dengan%20ConsCode.";
 
+/** Closing call-to-action used at the bottom of every page. */
 const Contact = () => {
-  const contactItems = [
-    {
-      label: "Lokasi",
-      value: "Surabaya, Indonesia",
-      icon: MapPin,
-    },
-    {
-      label: "Email",
-      value: "conscode2023@gmail.com",
-      icon: Mail,
-    },
-    {
-      label: "Phone",
-      value: "(+62) 851-8933-9423",
-      icon: Phone,
-    },
-  ];
-
   return (
-    <section className="section-shell py-24">
-      <div className="container mx-auto max-w-7xl px-5 sm:px-6 lg:px-10 xl:px-16">
-        <div className="soft-card p-8 md:p-10 grid md:grid-cols-2 gap-10 items-center relative z-10">
-          <div className="space-y-8">
-            <div>
-              <span className="pill">Kontak</span>
-              <h2 className="section-title mt-5 mb-4">
-                Hubungi Kami
-              </h2>
-              <p className="text-[#6F7F8F] md:w-4/5 text-justify md:text-start">
-                Diskusikan kebutuhan website Anda dengan tim kami. Kami siap
-                membantu mewujudkan website impian Anda.
-              </p>
-            </div>
+    <section className="section-shell relative overflow-hidden pt-28 md:pt-36">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grid opacity-60" />
+      <div
+        aria-hidden="true"
+        className="glow left-1/2 top-1/2 h-[44rem] w-[70rem] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(closest-side,rgba(59,130,246,0.28),rgba(139,92,246,0.12)_50%,transparent)]"
+      />
 
-            <div className="space-y-5">
-              <div>
-                <h3 className="text-[#080B10] font-bold mb-3">Kontak</h3>
-                <div className="space-y-4">
-                  {contactItems.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <div key={item.label} className="flex items-center space-x-4">
-                        <div className="w-12 h-12 bg-[#EEF5FF] text-[#2F7CF6] rounded-full flex items-center justify-center">
-                          <Icon size={18} strokeWidth={2.2} />
-                        </div>
-                        <div>
-                          <h4 className="text-[#080B10] font-bold">{item.label}</h4>
-                          <p className="text-[#6F7F8F]">{item.value}</p>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="hidden md:block rounded-[1.7rem] border border-[#E7EDF5] bg-[#F9FAFD] p-6">
-            <img
-              src={contactImg}
-              alt="Contact"
-              loading="lazy"
-              decoding="async"
-              className="w-full h-auto"
-            />
-          </div>
+      <div className="container-x relative z-10 text-center">
+        <span className="pill">Konsultasi gratis</span>
+        <SplitReveal className="mx-auto mt-8 max-w-5xl text-[2.6rem] font-bold leading-[1] tracking-[-0.045em] sm:text-6xl md:text-7xl lg:text-[6rem]">
+          Siap membangun sesuatu <span className="gradient-text">yang luar biasa?</span>
+        </SplitReveal>
+        <p className="mx-auto mt-8 max-w-xl text-base leading-relaxed text-[#8B95A8] md:text-lg">
+          Ceritakan ide Anda, kami bantu ubah menjadi website atau sistem AI yang siap bekerja
+          untuk bisnis Anda.
+        </p>
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-primary">
+            <FaWhatsapp size={18} />
+            Chat via WhatsApp
+          </a>
+          <Link to="/kontak" className="btn-ghost">
+            Halaman Kontak
+            <ArrowUpRight size={18} />
+          </Link>
         </div>
+      </div>
+
+      <div className="relative z-10 mt-24 border-t border-white/[0.06] py-8" aria-hidden="true">
+        <Marquee duration={30} gap="3rem">
+          {["Let's build", "the future", "together"].map((word) => (
+            <span
+              key={word}
+              className="flex items-center gap-12 whitespace-nowrap font-display text-6xl font-bold uppercase tracking-tight text-outline md:text-8xl"
+            >
+              {word}
+              <span className="text-4xl text-cyan-300/60">✦</span>
+            </span>
+          ))}
+        </Marquee>
       </div>
     </section>
   );

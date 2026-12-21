@@ -1,4 +1,4 @@
-const CACHE_NAME = "conscode-static-v1";
+const CACHE_NAME = "conscode-static-v2";
 const STATIC_ASSET_PATTERN = /\.(?:js|css|png|jpg|jpeg|svg|webp|avif|gif|woff2?)$/i;
 
 self.addEventListener("install", (event) => {

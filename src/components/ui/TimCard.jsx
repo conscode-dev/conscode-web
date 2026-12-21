@@ -1,44 +1,24 @@
 const TeamCard = ({ photo, name, role }) => {
   return (
-    <div
-      className="
-        relative
-        w-full
-        max-w-[20rem]
-        h-[22rem]
-        sm:h-[24rem]
-        lg:h-[25rem]
-        overflow-hidden
-        rounded-[1.6rem]
-        border border-[#E7EDF5]
-        shadow-[0_18px_42px_rgba(56,67,89,0.1)]
-        group
-      "
-    >
-      {/* Image */}
+    <figure className="group relative aspect-[4/5] w-full overflow-hidden rounded-[1.4rem] border border-white/10 bg-[#0D1018]">
       <img
         src={photo}
-        alt={name}
+        alt={`Foto ${name}`}
+        width={480}
+        height={600}
         loading="lazy"
         decoding="async"
-        className="
-          w-full
-          h-full
-          object-cover
-          transition-transform
-          duration-500
-          group-hover:scale-105
-        "
+        className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
       />
 
-      <div className="absolute inset-0 bg-gradient-to-t from-[#080B10]/76 via-[#080B10]/18 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#04050A] via-[#04050A]/20 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/0 to-cyan-400/0 mix-blend-overlay transition-colors duration-700 group-hover:from-blue-500/25 group-hover:to-violet-400/20" />
 
-      {/* Text Content */}
-      <div className="absolute bottom-0 p-5 text-white">
-        <h3 className="text-lg lg:text-xl font-semibold">{name}</h3>
-        <p className="text-sm opacity-90">{role}</p>
-      </div>
-    </div>
+      <figcaption className="absolute inset-x-0 bottom-0 p-4 text-white sm:p-5">
+        <p className="font-display text-base font-semibold leading-tight sm:text-lg">{name}</p>
+        <p className="mt-1 text-xs font-medium uppercase tracking-[0.12em] text-cyan-300/80">{role}</p>
+      </figcaption>
+    </figure>
   );
 };
 

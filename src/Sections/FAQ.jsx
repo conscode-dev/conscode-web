@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
+import { Plus } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 import AnimatedSection from "../components/AnimatedSection";
+import SplitReveal from "../components/motion/SplitReveal";
 
 const faqs = [
   {
@@ -26,7 +28,7 @@ const faqs = [
   {
     question: "Bagaimana sistem pembayaran dan harga untuk proyek?",
     answer:
-      "Sistem pembayaran biasanya dibagi menjadi beberapa tahap: 30% di awal, 40% saat development selesai, dan 30% saat website live. Harga bervariasi mulai dari 2 juta untuk landing page hingga 50 juta+ untuk aplikasi kompleks. Konsultasi gratis untuk estimasi harga!",
+      "Sistem pembayaran biasanya dibagi menjadi beberapa tahap: 30% di awal, 40% saat development selesai, dan 30% saat website live. Harga mulai dari Rp 1,5 juta untuk website company profile, Rp 5 juta untuk paket Bisnis, dan Rp 7 juta untuk web custom, tergantung kompleksitas fitur. Konsultasi gratis untuk estimasi harga!",
   },
   {
     question: "Apakah ada garansi dan maintenance setelah website selesai?",
@@ -45,11 +47,11 @@ const faqs = [
   },
 ];
 
-const FAQ = () => {
-  const [openIndex, setOpenIndex] = useState(null);
+const FAQ = ({ index = "06" }) => {
+  const [openIndex, setOpenIndex] = useState(0);
 
   const toggleFAQ = (index) => {
-    setOpenIndex(openIndex === index ? null : index);
+    setOpenIndex((current) => (current === index ? null : index));
   };
 
   useEffect(() => {
@@ -72,96 +74,92 @@ const FAQ = () => {
   }, []);
 
   return (
-    <section className="section-shell py-24">
-      <div className="container mx-auto max-w-7xl px-5 sm:px-6 lg:px-10 xl:px-16 relative z-10">
-        <AnimatedSection animation="slide-in-bottom">
-          <div className="text-center mb-16">
-            <span className="pill">FAQ</span>
-            <h2 className="section-title mt-5">Pertanyaan yang sering ditanyakan</h2>
-            <p className="section-subtitle text-lg mx-auto mt-4 leading-relaxed">
-              Temukan jawaban untuk pertanyaan yang sering diajukan tentang
-              layanan dan proses kerja ConsCode
-            </p>
-          </div>
-        </AnimatedSection>
+    <section className="section-shell section-alt py-28 md:py-36">
+      <div className="container-x relative z-10">
+        <div className="mb-10 flex items-center gap-4">
+          <span className="section-index">{index} — FAQ</span>
+          <span className="h-px flex-1 bg-gradient-to-r from-white/15 to-transparent" />
+        </div>
 
-        <AnimatedSection animation="slide-in-bottom">
-          <div className="max-w-4xl mx-auto">
-            <div className="space-y-4">
-              {faqs.map((faq, index) => (
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <SplitReveal className="section-title">
+              Pertanyaan yang <span className="gradient-text">sering muncul.</span>
+            </SplitReveal>
+            <p className="section-subtitle mt-5 text-base md:text-lg">
+              Temukan jawaban seputar layanan dan proses kerja ConsCode.
+            </p>
+
+            <div className="glass-card mt-8 p-6">
+              <h3 className="text-lg font-semibold text-white">Masih ada pertanyaan lain?</h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#8B95A8]">
+                Tim ConsCode siap membantu menjawab pertanyaan dan kebutuhan proyek Anda.
+              </p>
+              <a
+                href="https://wa.me/6285189339423?text=Halo%20Admin,%20saya%20ingin%20bertanya%20tentang%20jasa%20pembuatan%20website%20ConsCode."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary mt-5 text-sm"
+              >
+                <FaWhatsapp size={17} /> Tanya via WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <AnimatedSection animation="slide-in-bottom" className="space-y-3 stagger-child" threshold={0.05}>
+            {faqs.map((faq, i) => {
+              const open = openIndex === i;
+              const panelId = `faq-panel-${i}`;
+              const buttonId = `faq-button-${i}`;
+              return (
                 <div
-                  key={index}
-                  className="soft-card overflow-hidden"
+                  key={faq.question}
+                  className={`overflow-hidden rounded-2xl border transition-[border-color,background-color] duration-300 ${
+                    open ? "border-cyan-300/30 bg-white/[0.05]" : "border-white/10 bg-white/[0.02] hover:border-white/20"
+                  }`}
                 >
-                  <button
-                    onClick={() => toggleFAQ(index)}
-                    className="w-full px-6 py-5 text-left flex justify-between items-center hover:bg-[#F9FAFD] transition-colors duration-300"
-                  >
-                    <h3 className="text-lg font-bold text-[#080B10] pr-8">
-                      {faq.question}
-                    </h3>
-                    <div
-                      className={`flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-[#EEF5FF] border border-[#DCE8FB] transition-all duration-300 ${openIndex === index
-                          ? "rotate-180 bg-[#2F7CF6]"
-                          : "hover:scale-105"
-                        }`}
+                  <h3>
+                    <button
+                      id={buttonId}
+                      type="button"
+                      onClick={() => toggleFAQ(i)}
+                      aria-expanded={open}
+                      aria-controls={panelId}
+                      className="flex w-full items-center justify-between gap-6 px-6 py-5 text-left"
                     >
-                      <svg
-                        className={`w-4 h-4 ${openIndex === index ? "text-white" : "text-[#2F7CF6]"}`}
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
+                      <span className="font-sans text-base font-semibold text-white md:text-[1.05rem]">
+                        {faq.question}
+                      </span>
+                      <span
+                        className={`grid h-8 w-8 flex-none place-items-center rounded-full transition-[transform,background-color,color] duration-300 ${
+                          open ? "rotate-45 bg-cyan-300 text-[#04050A]" : "bg-white/10 text-white"
+                        }`}
+                        aria-hidden="true"
                       >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M19 9l-7 7-7-7"
-                        />
-                      </svg>
-                    </div>
-                  </button>
+                        <Plus size={16} strokeWidth={2.6} />
+                      </span>
+                    </button>
+                  </h3>
 
                   <div
-                    className={`transition-all duration-500 ease-in-out ${openIndex === index
-                        ? "max-h-96 opacity-100"
-                        : "max-h-0 opacity-0"
-                      } overflow-hidden`}
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={buttonId}
+                    className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                      open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                    }`}
                   >
-                    <div className="px-6 pb-6">
-                      <div className="w-full h-px bg-[#E7EDF5] mb-4"></div>
-                      <p className="text-[#6F7F8F] leading-relaxed">
+                    <div className="overflow-hidden" inert={open ? undefined : true}>
+                      <p className="px-6 pb-6 text-sm leading-relaxed text-[#8B95A8] md:text-[0.95rem]">
                         {faq.answer}
                       </p>
                     </div>
                   </div>
                 </div>
-              ))}
-            </div>
-
-            <div className="mt-16 text-center">
-              <div className="soft-card p-8">
-                <h3 className="text-2xl font-extrabold text-[#080B10] mb-4">
-                  Masih ada pertanyaan lain?
-                </h3>
-                <p className="text-[#6F7F8F] mb-6">
-                  Jangan ragu untuk menghubungi kami! Tim ConsCode siap membantu
-                  menjawab pertanyaan dan kebutuhan proyek Anda.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                  <a
-                    href="https://wa.me/6285189339423?text=Halo%20Admin,%20saya%20ingin%20bertanya%20tentang%20jasa%20pembuatan%20website%20ConsCode."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-primary"
-                  >
-                    <FaWhatsapp size={18} /> Whatsapp
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </AnimatedSection>
+              );
+            })}
+          </AnimatedSection>
+        </div>
       </div>
     </section>
   );

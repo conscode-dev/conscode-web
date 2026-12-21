@@ -1,45 +1,55 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from "react";
 
-const AnimatedSection = ({ children, animation = 'slide-in-bottom', className = '', threshold = 0.2 }) => {
-  const sectionRef = useRef(null);
+/**
+ * Reveals its content once when it scrolls into view.
+ * One-shot on purpose: re-hiding on exit made content flicker while scrolling
+ * and kept the observer busy for the whole session.
+ */
+const AnimatedSection = ({
+  children,
+  animation = "slide-in-bottom",
+  className = "",
+  threshold = 0.15,
+  as: Tag = "div",
+}) => {
+  const ref = useRef(null);
 
   useEffect(() => {
+    const node = ref.current;
+    if (!node) return undefined;
+
+    const reveal = () => {
+      node.classList.add("show");
+      if (node.classList.contains("stagger-child")) {
+        node.classList.add("stagger-show");
+        // Drop the stagger delays after the entrance so hover effects are instant.
+        window.setTimeout(() => node.classList.add("stagger-done"), 1100);
+      }
+    };
+
+    if (typeof IntersectionObserver === "undefined") {
+      reveal();
+      return undefined;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('show');
-          if (entry.target.classList.contains('stagger-child')) {
-            entry.target.classList.add('stagger-show');
-          }
-        } else {
-          entry.target.classList.remove('show');
-          if (entry.target.classList.contains('stagger-child')) {
-            entry.target.classList.remove('stagger-show');
-          }
+          reveal();
+          observer.disconnect();
         }
       },
-      {
-        threshold: threshold,
-        rootMargin: '0px'
-      }
+      { threshold, rootMargin: "0px 0px -8% 0px" }
     );
 
-    const currentSection = sectionRef.current;
-    if (currentSection) {
-      observer.observe(currentSection);
-    }
-
-    return () => {
-      if (currentSection) {
-        observer.unobserve(currentSection);
-      }
-    };
+    observer.observe(node);
+    return () => observer.disconnect();
   }, [threshold]);
 
   return (
-    <div ref={sectionRef} className={`${animation} ${className}`}>
+    <Tag ref={ref} className={`${animation} ${className}`}>
       {children}
-    </div>
+    </Tag>
   );
 };
 

@@ -1,121 +1,134 @@
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
-import { ArrowLeft, Images } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Images } from "lucide-react";
 import { webProjects } from "../data/projects";
-
-const DEFAULT_TITLE = "ConsCode | Jasa Pembuatan Website & Sistem Berbasis AI";
-const DEFAULT_DESCRIPTION =
-  "ConsCode membangun website, aplikasi web, dan sistem berbasis AI (chatbot, automation, integrasi AI) yang modern, cepat, dan siap membantu bisnis Anda tampil profesional serta bekerja lebih efisien.";
+import SplitReveal from "../components/motion/SplitReveal";
+import useSeo from "../lib/useSeo";
 
 const ProjectDetail = () => {
   const { slug } = useParams();
   const project = webProjects.find((item) => item.slug === slug);
-  const galleryImages = useMemo(
-    () => (project ? [project.image, ...project.gallery] : []),
-    [project]
-  );
-  const [activeImage, setActiveImage] = useState(project?.image);
 
-  useEffect(() => {
-    if (!project) return undefined;
+  useSeo({
+    title: project ? `${project.title} — Portofolio` : "Portofolio",
+    description: project?.description,
+  });
 
-    const metaDescription = document.querySelector('meta[name="description"]');
-    const canonical = document.querySelector('link[rel="canonical"]');
-    const previousDescription = metaDescription?.getAttribute("content");
-    const previousCanonical = canonical?.href;
+  if (!project) return <Navigate to="/portfolio" replace />;
 
-    document.title = `${project.title} | ConsCode Portfolio`;
-    metaDescription?.setAttribute("content", project.description);
-    if (canonical) {
-      canonical.href = `${window.location.origin}/portfolio/${project.slug}`;
-    }
+  // Keyed by slug so the gallery resets when moving to another project.
+  return <ProjectView key={project.slug} project={project} />;
+};
 
-    return () => {
-      document.title = DEFAULT_TITLE;
-      if (previousDescription) {
-        metaDescription?.setAttribute("content", previousDescription);
-      } else {
-        metaDescription?.setAttribute("content", DEFAULT_DESCRIPTION);
-      }
-      if (canonical) {
-        canonical.href = previousCanonical || `${window.location.origin}/`;
-      }
-    };
-  }, [project]);
+const ProjectView = ({ project }) => {
+  const slides = project.slides ?? [];
+  const [activeIndex, setActiveIndex] = useState(0);
+  const total = slides.length;
+  const current = slides[activeIndex] ?? slides[0];
+  const go = (delta) => setActiveIndex((i) => (i + delta + total) % total);
 
-  if (!project) {
-    return <Navigate to="/#portfolio" replace />;
-  }
-
-  const selectedImage = activeImage || project.image;
+  const projectIndex = webProjects.findIndex((item) => item.slug === project.slug);
+  const nextProject = webProjects[(projectIndex + 1) % webProjects.length];
 
   return (
-    <section className="section-shell min-h-screen py-28 md:py-32">
-      <div className="container mx-auto max-w-7xl px-5 sm:px-6 lg:px-10 xl:px-16 relative z-10">
+    <section className="section-shell min-h-screen pt-32 pb-28 md:pt-40">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-grid" />
+      <div
+        aria-hidden="true"
+        className="glow -right-40 -top-40 h-[36rem] w-[36rem] bg-[radial-gradient(closest-side,rgba(139,92,246,0.2),transparent)]"
+      />
+
+      <div className="container-x relative z-10">
         <Link
-          to="/#portfolio"
-          className="mb-8 inline-flex items-center gap-2 rounded-full border border-[#E7EDF5] bg-white px-4 py-2 text-sm font-extrabold text-[#384359] transition-all hover:-translate-y-0.5 hover:text-[#2F7CF6]"
+          to="/portfolio"
+          className="hero-in hero-in-1 mb-10 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-medium text-[#B8C1D1] transition-colors hover:border-white/25 hover:text-white"
         >
-          <ArrowLeft size={17} />
-          Kembali ke Portfolio
+          <ArrowLeft size={16} />
+          Semua Portofolio
         </Link>
 
-        <div className="mb-10 grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
+        <div className="mb-12 grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
           <div>
-            <span className="pill">Detail Project</span>
-            <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] text-[#080B10] md:text-5xl">
+            <span className="pill hero-in hero-in-1">
+              Project {String(projectIndex + 1).padStart(2, "0")} / {String(webProjects.length).padStart(2, "0")}
+            </span>
+            <SplitReveal as="h1" immediate delay={0.1} className="section-title mt-6">
               {project.title}
-            </h1>
+            </SplitReveal>
           </div>
-          <p className="section-subtitle text-base md:text-lg lg:justify-self-end">
+          <p className="hero-in hero-in-3 section-subtitle text-base md:text-lg lg:justify-self-end">
             {project.description}
           </p>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-[1.35fr_0.65fr]">
+        <div className="grid gap-6 lg:grid-cols-[1.4fr_0.6fr]">
           <div className="min-w-0">
-            <div className="overflow-hidden rounded-[1.8rem] border border-[#E7EDF5] bg-white shadow-[0_18px_48px_rgba(56,67,89,0.08)]">
+            <div className="hero-in hero-in-3 glass-card group relative overflow-hidden p-2">
               <img
-                src={selectedImage}
-                alt={project.title}
-                loading="eager"
+                key={current?.full}
+                src={current?.full || project.image}
+                alt={`${project.title} – gambar ${activeIndex + 1}`}
+                width={1600}
+                height={1000}
+                fetchPriority="high"
                 decoding="async"
-                className="h-[22rem] w-full object-cover object-top md:h-[34rem]"
+                className="fade-in aspect-[16/10] w-full rounded-[1.1rem] bg-[#0D1018] object-cover object-top"
               />
+
+              {total > 1 && (
+                <>
+                  {[
+                    { delta: -1, label: "Gambar sebelumnya", Icon: ChevronLeft, side: "left-5" },
+                    { delta: 1, label: "Gambar berikutnya", Icon: ChevronRight, side: "right-5" },
+                  ].map(({ delta, label, Icon, side }) => (
+                    <button
+                      key={label}
+                      type="button"
+                      onClick={() => go(delta)}
+                      aria-label={label}
+                      className={`absolute ${side} top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full border border-white/15 bg-[#04050A]/70 text-white backdrop-blur transition-[opacity,transform] hover:scale-105 focus-visible:opacity-100 md:opacity-0 md:group-hover:opacity-100`}
+                    >
+                      <Icon size={20} />
+                    </button>
+                  ))}
+                  <span className="absolute bottom-5 right-5 rounded-full bg-[#04050A]/75 px-3 py-1 font-display text-xs font-semibold text-white backdrop-blur">
+                    {activeIndex + 1} / {total}
+                  </span>
+                </>
+              )}
             </div>
 
-            <div className="mt-5 rounded-[1.35rem] border border-[#E7EDF5] bg-white p-4 shadow-[0_12px_30px_rgba(56,67,89,0.05)]">
+            <div className="glass-card mt-4 p-4">
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <Images size={18} className="text-[#2F7CF6]" />
-                  <h2 className="text-base font-extrabold text-[#080B10]">
-                    Gallery Project
-                  </h2>
+                  <Images size={17} className="text-cyan-300" />
+                  <h2 className="text-base font-semibold text-white">Gallery</h2>
                 </div>
-                <span className="text-sm font-bold text-[#90A4B2]">
-                  {galleryImages.length} gambar
-                </span>
+                <span className="text-sm text-[#8B95A8]">{total} gambar</span>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-                {galleryImages.map((image, index) => (
+              <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 lg:grid-cols-5">
+                {slides.map((slide, index) => (
                   <button
                     key={`${project.slug}-${index}`}
                     type="button"
-                    onClick={() => setActiveImage(image)}
-                    className={`overflow-hidden rounded-2xl border bg-[#F9FAFD] transition-all ${
-                      selectedImage === image
-                        ? "border-[#2F7CF6] ring-2 ring-[#2F7CF6]/20"
-                        : "border-[#E7EDF5] hover:border-[#CFE0F7]"
-                    }`}
+                    onClick={() => setActiveIndex(index)}
                     aria-label={`Tampilkan gambar ${index + 1}`}
+                    aria-pressed={activeIndex === index}
+                    className={`overflow-hidden rounded-xl border transition-[border-color,opacity] ${
+                      activeIndex === index
+                        ? "border-cyan-300 opacity-100"
+                        : "border-white/10 opacity-50 hover:opacity-100"
+                    }`}
                   >
                     <img
-                      src={image}
-                      alt={`${project.title} gallery ${index + 1}`}
+                      src={slide.thumb || slide.full}
+                      alt=""
+                      width={720}
+                      height={450}
                       loading="lazy"
                       decoding="async"
-                      className="h-28 w-full object-cover object-top"
+                      className="aspect-[16/10] w-full object-cover object-top"
                     />
                   </button>
                 ))}
@@ -123,49 +136,66 @@ const ProjectDetail = () => {
             </div>
           </div>
 
-          <aside className="space-y-5">
-            <div className="rounded-[1.35rem] border border-[#E7EDF5] bg-white p-5 shadow-[0_12px_30px_rgba(56,67,89,0.05)]">
-              <h2 className="text-lg font-extrabold text-[#080B10]">
-                Tentang Project
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#6F7F8F]">
-                {project.description}
-              </p>
-            </div>
-
-            <div className="rounded-[1.35rem] border border-[#E7EDF5] bg-white p-5 shadow-[0_12px_30px_rgba(56,67,89,0.05)]">
-              <h2 className="text-lg font-extrabold text-[#080B10]">
-                Teknologi
-              </h2>
-              <div className="mt-3 flex flex-wrap gap-2">
+          <aside className="space-y-4 lg:sticky lg:top-28 lg:self-start">
+            <div className="glass-card p-6">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8B95A8]">Teknologi</h2>
+              <div className="mt-4 flex flex-wrap gap-2">
                 {project.technologies.map((technology) => (
-                  <span
-                    key={technology}
-                    className="rounded-full border border-[#E7EDF5] bg-[#F9FAFD] px-3 py-1.5 text-xs font-bold text-[#384359]"
-                  >
+                  <span key={technology} className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-[#D5DBE6]">
                     {technology}
                   </span>
                 ))}
               </div>
             </div>
 
-            <div className="rounded-[1.35rem] border border-[#E7EDF5] bg-white p-5 shadow-[0_12px_30px_rgba(56,67,89,0.05)]">
-              <h2 className="text-lg font-extrabold text-[#080B10]">
-                Fitur Utama
-              </h2>
-              <div className="mt-3 flex flex-wrap gap-2">
+            <div className="glass-card p-6">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#8B95A8]">Fitur Utama</h2>
+              <ul className="mt-4 space-y-3">
                 {project.features.map((feature) => (
-                  <span
-                    key={feature}
-                    className="rounded-full border border-[#E7EDF5] bg-[#F9FAFD] px-3 py-1.5 text-xs font-bold text-[#384359]"
-                  >
+                  <li key={feature} className="flex items-start gap-3 text-sm text-[#D5DBE6]">
+                    <span className="mt-1.5 h-1.5 w-1.5 flex-none rounded-full bg-cyan-300 shadow-[0_0_8px] shadow-cyan-300" />
                     {feature}
-                  </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
+            </div>
+
+            <div className="glass-card beam-border relative overflow-hidden p-6">
+              <h2 className="text-lg font-semibold text-white">Butuh sistem serupa?</h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#8B95A8]">
+                Ceritakan kebutuhan Anda, kami bantu rancang solusi yang pas.
+              </p>
+              <a
+                href={`https://wa.me/6285189339423?text=${encodeURIComponent(
+                  `Halo Admin, saya tertarik membuat project seperti "${project.title}".`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary relative z-[2] mt-5 w-full text-sm"
+              >
+                Diskusikan Project
+                <ArrowRight size={16} />
+              </a>
             </div>
           </aside>
         </div>
+
+        {nextProject && nextProject.slug !== project.slug && (
+          <Link
+            to={`/portfolio/${nextProject.slug}`}
+            className="glass-card spotlight group mt-16 flex items-center justify-between gap-6 p-6 md:p-10"
+          >
+            <div>
+              <p className="section-index">Project berikutnya</p>
+              <p className="mt-3 font-display text-2xl font-bold tracking-tight text-white md:text-5xl">
+                {nextProject.title}
+              </p>
+            </div>
+            <span className="grid h-14 w-14 flex-none place-items-center rounded-full bg-white text-[#04050A] transition-transform duration-500 group-hover:translate-x-2 md:h-20 md:w-20">
+              <ArrowRight size={24} />
+            </span>
+          </Link>
+        )}
       </div>
     </section>
   );

@@ -1,5 +1,20 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 
+const whenIdle = (cb) => {
+  if ("requestIdleCallback" in window) {
+    const id = window.requestIdleCallback(cb, { timeout: 2500 });
+    return () => window.cancelIdleCallback(id);
+  }
+  const id = window.setTimeout(cb, 1200);
+  return () => window.clearTimeout(id);
+};
+
+/**
+ * Defers a below-the-fold section until it nears the viewport OR the browser is
+ * idle after first load, whichever comes first. Rendering on idle means anchor
+ * links (navbar, "Lihat Portofolio") land at the right offset instead of jumping
+ * as placeholder heights get replaced mid-scroll.
+ */
 const LazySection = ({ id, children, minHeight = "24rem" }) => {
   const sectionRef = useRef(null);
   const [shouldRender, setShouldRender] = useState(false);
@@ -7,33 +22,42 @@ const LazySection = ({ id, children, minHeight = "24rem" }) => {
   useEffect(() => {
     if (shouldRender) return undefined;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShouldRender(true);
-          observer.disconnect();
-        }
-      },
-      {
-        rootMargin: "900px 0px",
-        threshold: 0.01,
-      }
-    );
+    const render = () => setShouldRender(true);
+    let cancelIdle = () => {};
 
-    const currentSection = sectionRef.current;
-    if (currentSection) {
-      observer.observe(currentSection);
+    const startIdle = () => {
+      cancelIdle = whenIdle(render);
+    };
+
+    if (document.readyState === "complete") {
+      startIdle();
+    } else {
+      window.addEventListener("load", startIdle, { once: true });
     }
 
-    return () => observer.disconnect();
+    let observer;
+    const node = sectionRef.current;
+    if (node && typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) render();
+        },
+        { rootMargin: "900px 0px" }
+      );
+      observer.observe(node);
+    }
+
+    return () => {
+      window.removeEventListener("load", startIdle);
+      cancelIdle();
+      observer?.disconnect();
+    };
   }, [shouldRender]);
 
   return (
     <section id={id} ref={sectionRef} style={!shouldRender ? { minHeight } : undefined}>
       {shouldRender && (
-        <Suspense fallback={<div className="section-shell" style={{ minHeight }} />}>
-          {children}
-        </Suspense>
+        <Suspense fallback={<div style={{ minHeight }} />}>{children}</Suspense>
       )}
     </section>
   );

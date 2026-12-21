@@ -1,7 +1,14 @@
+// Screenshots are big PNGs; serve resized WebP instead (generated at build time).
 const imageModules = import.meta.glob("../assets/Projects/**/*.{png,jpg,jpeg}", {
   eager: true,
   import: "default",
-  query: "?url",
+  query: { w: "1600", format: "webp", quality: "80" },
+});
+
+const thumbModules = import.meta.glob("../assets/Projects/**/*.{png,jpg,jpeg}", {
+  eager: true,
+  import: "default",
+  query: { w: "720", format: "webp", quality: "76" },
 });
 
 const textModules = import.meta.glob("../assets/Projects/**/*.txt", {
@@ -179,6 +186,12 @@ export const webProjects = projectFolders.map((folderName) => {
     slug: slugifyProject(title),
     title,
     image: thumbnailEntry?.[1],
+    thumb: thumbnailEntry ? thumbModules[thumbnailEntry[0]] : undefined,
+    // Thumbnail first, then the screenshots; each with a full-size and a small variant.
+    slides: [
+      ...(thumbnailEntry ? [thumbnailEntry] : []),
+      ...images.filter(([path]) => path !== thumbnailEntry?.[0]),
+    ].map(([path, src]) => ({ full: src, thumb: thumbModules[path] })),
     description: localContent.description,
     technologies: localContent.technologies || parsedText.technologies,
     features: localContent.features || parsedText.features,
