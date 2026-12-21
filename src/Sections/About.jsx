@@ -4,11 +4,11 @@ import AnimatedSection from "../components/AnimatedSection";
 import SplitReveal from "../components/motion/SplitReveal";
 import ScrollHighlight from "../components/motion/ScrollHighlight";
 import TeamCard from "../components/ui/TimCard";
-import img1 from "../assets/images/marquee/haqul.jpeg?w=480&h=600&fit=cover&position=top&format=webp&quality=76";
-import img2 from "../assets/images/marquee/syahril.jpeg?w=480&h=600&fit=cover&position=top&format=webp&quality=76";
-import img3 from "../assets/images/marquee/iffo.jpeg?flop=true&w=480&h=600&fit=cover&position=top&format=webp&quality=76";
-import img4 from "../assets/images/marquee/ibad.jpeg?flop=true&w=480&h=600&fit=cover&position=top&format=webp&quality=76";
-import img5 from "../assets/images/marquee/hakiky.jpeg?w=480&h=600&fit=cover&position=top&format=webp&quality=76";
+import img1 from "../assets/images/team/haqul.jpg?w=480&h=600&fit=cover&format=webp&quality=78";
+import img2 from "../assets/images/team/syahril.jpg?w=480&h=600&fit=cover&format=webp&quality=78";
+import img3 from "../assets/images/team/iffo.jpg?flop=true&w=480&h=600&fit=cover&format=webp&quality=78";
+import img4 from "../assets/images/team/ferdi.jpg?w=480&h=600&fit=cover&format=webp&quality=78";
+import img5 from "../assets/images/team/hakiky.jpg?w=480&h=600&fit=cover&format=webp&quality=78";
 
 const features = [
   {
@@ -33,10 +33,10 @@ const features = [
 
 const teamData = [
   { name: "Haqqul Amal", role: "AI Engineer", photo: img1 },
-  { name: "Syahril Caesa", role: "DevOps Engineer", photo: img2 },
+  { name: "Syahril Caesa", role: "Backend Engineer", photo: img2 },
   { name: "Iffo Elsande", role: "AI Engineer", photo: img3 },
-  { name: "Choirul Ibad", role: "Backend Engineer", photo: img4 },
-  { name: "Khusai Hakiky", role: "Frontend Engineer", photo: img5 },
+  { name: "Novan Ferdiyan", role: "SEO Specialist", photo: img4 },
+  { name: "Khusai Hakiky", role: "Frontend Engineer", photo: img5, hidden: true }, // hidden sampai ada foto studio baru
 ];
 
 const About = ({ index = "01", showTeam = true, showLink = false }) => {
@@ -104,10 +104,10 @@ const About = ({ index = "01", showTeam = true, showLink = false }) => {
 
         <AnimatedSection
           animation="slide-in-bottom"
-          className="mt-12 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 xl:grid-cols-5 stagger-child"
+          className="mt-12 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-4 stagger-child"
           threshold={0.05}
         >
-          {teamData.map((member) => (
+          {teamData.filter((member) => !member.hidden).map((member) => (
             <TeamCard key={member.name} name={member.name} role={member.role} photo={member.photo} />
           ))}
         </AnimatedSection>
